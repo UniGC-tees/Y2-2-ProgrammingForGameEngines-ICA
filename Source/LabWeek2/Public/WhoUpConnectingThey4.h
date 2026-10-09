@@ -4,16 +4,20 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "BP_Tile.generated.h"
+#include "WhoUpConnectingThey4.generated.h"
 
-UCLASS()
-class LABWEEK2_API ABP_Tile : public AActor
+UCLASS(Blueprintable)
+class LABWEEK2_API AWhoUpConnectingThey4 : public AActor
 {
 	GENERATED_BODY()
-	
+
 public:	
 	// Sets default values for this actor's properties
-	ABP_Tile();
+	AWhoUpConnectingThey4();
+	
+	UFUNCTION(BlueprintCallable)
+	void Hey();
+
 
 protected:
 	// Called when the game starts or when spawned
