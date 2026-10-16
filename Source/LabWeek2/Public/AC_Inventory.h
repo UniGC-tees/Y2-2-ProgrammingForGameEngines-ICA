@@ -15,7 +15,7 @@ struct FSillyItem
 {
 	GENERATED_BODY()
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	FString Name = TEXT("julien");
+	FString Name = TEXT("NONE");
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	int id = 0;
 };
