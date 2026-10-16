@@ -4,18 +4,3 @@
 
 #include "CoreMinimal.h"
 
-/**
- * 
- */
-USTRUCT(Blueprintable)
-struct FSillyItem
-{
-	GENERATED_BODY()
-//public:
-//	FSillyItem();
-//	FSillyItem(FString Name, int id);
-//	~FSillyItem();
-	
-	FString Name;
-	int id;
-};

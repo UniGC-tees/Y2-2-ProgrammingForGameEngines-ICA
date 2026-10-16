@@ -7,6 +7,18 @@
 #include "FSillyItem.h"
 #include "AC_Inventory.generated.h"
 
+/**
+ * 
+ */
+USTRUCT(Blueprintable)
+struct FSillyItem
+{
+	GENERATED_BODY()
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	FString Name = TEXT("julien");
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int id = 0;
+};
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class LABWEEK2_API UAC_Inventory : public UActorComponent
@@ -17,6 +29,8 @@ public:
 	// Sets default values for this component's properties
 	UAC_Inventory();
 	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	TArray<FSillyItem> inventory;
 	
 	UFUNCTION(BlueprintCallable)
 	FSillyItem GetInvState();

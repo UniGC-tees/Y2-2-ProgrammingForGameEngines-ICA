@@ -2,7 +2,6 @@
 
 
 #include "AC_Inventory.h"
-#include "FSillyItem.h"
 
 // Sets default values for this component's properties
 UAC_Inventory::UAC_Inventory()
