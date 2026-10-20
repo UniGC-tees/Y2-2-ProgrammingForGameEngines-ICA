@@ -18,6 +18,18 @@ FSillyItem UAC_Inventory::GetInvState()
 	return FSillyItem {TEXT("rock"),67};
 }
 
+// dropped == true
+bool UAC_Inventory::DropItem(TArray<UClass*> list,int index)
+{
+	FVector Location(0.0f, 0.0f, 0.0f);
+	FRotator Rotation(0.0f, 0.0f, 0.0f);
+	FActorSpawnParameters SpawnInfo;
+	//GetWorld()->SpawnActor<list[Inventory[index].id]>;
+	Inventory.RemoveAt(index);
+	
+	return true;
+}
+
 
 // Called when the game starts
 void UAC_Inventory::BeginPlay()

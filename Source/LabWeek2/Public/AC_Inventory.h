@@ -30,10 +30,13 @@ public:
 	UAC_Inventory();
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	TArray<FSillyItem> inventory;
+	TArray<FSillyItem> Inventory;
 	
 	UFUNCTION(BlueprintCallable)
 	FSillyItem GetInvState();
+	
+	UFUNCTION(BlueprintCallable)
+	bool DropItem(TArray<UClass*> list, int index);
 
 protected:
 	// Called when the game starts
