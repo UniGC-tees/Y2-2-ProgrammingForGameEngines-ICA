@@ -18,6 +18,16 @@ FSillyItem UAC_Inventory::GetInvState()
 	return FSillyItem {TEXT("rock"),67};
 }
 
+bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
+{
+	if (Inventory.Num() < max)
+	{
+		Inventory.Add(item);
+		return true;
+	}
+	else return false;
+}
+
 // dropped == true
 bool UAC_Inventory::DropItem(TArray<UClass*> list,int index)
 {

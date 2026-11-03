@@ -29,11 +29,17 @@ public:
 	// Sets default values for this component's properties
 	UAC_Inventory();
 	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
 	TArray<FSillyItem> Inventory;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
+	int max = 5;
 	
 	UFUNCTION(BlueprintCallable)
 	FSillyItem GetInvState();
+	
+	UFUNCTION(BlueprintCallable)
+	bool AttemptToAddItem(FSillyItem item);
 	
 	UFUNCTION(BlueprintCallable)
 	bool DropItem(TArray<UClass*> list, int index);

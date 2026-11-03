@@ -12,8 +12,13 @@ APhysicalItem::APhysicalItem()
 	mesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
 	collider = CreateDefaultSubobject<USphereComponent>("StaticMeshComponent");
 	
+	
+	mesh->SetRelativeScale3D(FVector(0.4f));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh>
+	meshAsset (TEXT("'StaticMesh'/Engine/EditorMeshes")); // does not work...
+	if (meshAsset.Succeeded()) mesh->SetStaticMesh(meshAsset.Object);
 	collider->SetGenerateOverlapEvents(true);
-	collider->SetSphereRadius(200);
+	collider->SetSphereRadius(225);
 	
 	RootComponent = mesh;
 	
@@ -44,8 +49,10 @@ void APhysicalItem::Glubular(UPrimitiveComponent* OverlappedComponent, AActor* O
 		
 		// put in inv
 		
-		inv->Inventory.Add(itemData);
-		Destroy();
+		if (inv->AttemptToAddItem(itemData))
+		{
+			Destroy();
+		}
 	}
 }
 
