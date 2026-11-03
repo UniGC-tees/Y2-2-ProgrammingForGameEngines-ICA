@@ -29,7 +29,7 @@ bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
 }
 
 // dropped == true
-bool UAC_Inventory::DropItem(TArray<UClass*> list,int index)
+bool UAC_Inventory::DropItem(TArray<AActor*> list,int index)
 {
 	FVector Location(0.0f, 0.0f, 0.0f);
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
