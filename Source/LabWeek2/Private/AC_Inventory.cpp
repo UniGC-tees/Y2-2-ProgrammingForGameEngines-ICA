@@ -3,6 +3,10 @@
 
 #include "AC_Inventory.h"
 
+#include "InputTriggers.h"
+#include "PhysicalItem.h"
+#include "GameFramework/PlayerInput.h"
+
 // Sets default values for this component's properties
 UAC_Inventory::UAC_Inventory()
 {
@@ -29,12 +33,21 @@ bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
 }
 
 // dropped == true
-bool UAC_Inventory::DropItem(TArray<AActor*> list,int index)
+bool UAC_Inventory::DropItem(int index)
 {
+	
+	if (Inventory.IsEmpty()) return false;
+	
 	FVector Location(0.0f, 0.0f, 0.0f);
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
 	FActorSpawnParameters SpawnInfo;
-	//GetWorld()->SpawnActor<list[Inventory[index].id]>;
+	
+	APhysicalItem* newItem = GetWorld()->SpawnActor<APhysicalItem>(Location,Rotation,SpawnInfo);
+	
+	//APhysicalItem* awsomeNewItem = GetWorld()->SpawnActorDeferred<APhysicalItem>(awsomeNewItem, FTransform(Location));
+	
+	newItem->itemData = Inventory[index];
+	
 	Inventory.RemoveAt(index);
 	
 	return true;

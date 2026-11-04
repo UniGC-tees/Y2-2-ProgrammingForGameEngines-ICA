@@ -42,7 +42,7 @@ public:
 	bool AttemptToAddItem(FSillyItem item);
 	
 	UFUNCTION(BlueprintCallable)
-	bool DropItem(TArray<AActor*> list, int index);
+	bool DropItem(int index);
 
 protected:
 	// Called when the game starts
