@@ -14,9 +14,6 @@ APhysicalItem::APhysicalItem()
 	
 	
 	mesh->SetRelativeScale3D(FVector(0.4f));
-	static ConstructorHelpers::FObjectFinder<UStaticMesh>
-	meshAsset (TEXT("'StaticMesh'/Engine/EditorMeshes")); // does not work...
-	if (meshAsset.Succeeded()) mesh->SetStaticMesh(meshAsset.Object);
 	collider->SetGenerateOverlapEvents(true);
 	collider->SetSphereRadius(225);
 	
@@ -25,6 +22,13 @@ APhysicalItem::APhysicalItem()
 	collider->SetupAttachment(mesh);
 	
 	collider->OnComponentBeginOverlap.AddDynamic(this, &APhysicalItem::Glubular);
+}
+
+void APhysicalItem::OnConstruction(const FTransform& Transform)
+{
+	Super::OnConstruction(Transform);
+	
+	if (itemData.Mesh != nullptr) mesh->SetStaticMesh(itemData.Mesh);
 }
 
 // Called when the game starts or when spawned

@@ -45,4 +45,5 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	
 	APhysicalItem();
+	virtual void OnConstruction(const FTransform& Transform) override;
 };

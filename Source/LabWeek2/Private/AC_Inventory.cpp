@@ -43,10 +43,8 @@ bool UAC_Inventory::DropItem(int index)
 	FActorSpawnParameters SpawnInfo;
 	
 	APhysicalItem* newItem = GetWorld()->SpawnActor<APhysicalItem>(Location,Rotation,SpawnInfo);
-	
-	//APhysicalItem* awsomeNewItem = GetWorld()->SpawnActorDeferred<APhysicalItem>(awsomeNewItem, FTransform(Location));
-	
 	newItem->itemData = Inventory[index];
+	newItem->OnConstruction(FTransform());
 	
 	Inventory.RemoveAt(index);
 	

@@ -18,6 +18,8 @@ struct FSillyItem
 	FString Name = TEXT("NONE");
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	int id = 0;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	TObjectPtr<UStaticMesh> Mesh;
 };
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
