@@ -38,7 +38,7 @@ bool UAC_Inventory::DropItem(int index)
 	
 	if (Inventory.IsEmpty()) return false;
 	
-	FVector Location(0.0f, 0.0f, 0.0f);
+	FVector Location(GetOwner()->GetRootComponent()->GetForwardVector() * dropDistance + GetOwner()->GetActorLocation());
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
 	FActorSpawnParameters SpawnInfo;
 	

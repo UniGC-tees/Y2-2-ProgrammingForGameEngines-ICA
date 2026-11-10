@@ -37,6 +37,9 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
 	int max = 5;
 	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory", meta=(ClampMin=0, ClampMax=1000))
+	int dropDistance = 500;
+	
 	UFUNCTION(BlueprintCallable)
 	FSillyItem GetInvState();
 	
