@@ -53,10 +53,7 @@ void APhysicalItem::Glubular(UPrimitiveComponent* OverlappedComponent, AActor* O
 		
 		// put in inv
 		
-		if (inv->AttemptToAddItem(itemData))
-		{
-			Destroy();
-		}
+		if (inv->AttemptToAddItem(itemData)) Destroy();
 	}
 }
 
