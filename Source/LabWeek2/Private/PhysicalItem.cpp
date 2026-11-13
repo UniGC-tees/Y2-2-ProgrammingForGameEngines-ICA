@@ -41,8 +41,6 @@ void APhysicalItem::BeginPlay()
 void APhysicalItem::Glubular(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("glubular...."));
-	
 	if (OtherActor == nullptr) return;
 	if (!OtherActor->FindComponentByClass<UAC_Inventory>()) return;
 	if (OtherActor->FindComponentByClass<UAC_Inventory>()->IsA(UAC_Inventory::StaticClass()))
@@ -53,7 +51,11 @@ void APhysicalItem::Glubular(UPrimitiveComponent* OverlappedComponent, AActor* O
 		
 		// put in inv
 		
-		if (inv->AttemptToAddItem(itemData)) Destroy();
+		if (inv->AttemptToAddItem(itemData))
+		{
+			GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("glubular...."));
+			Destroy();
+		}
 	}
 }
 

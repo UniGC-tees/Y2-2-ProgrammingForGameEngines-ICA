@@ -26,27 +26,39 @@ bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
 {
 	if (Inventory.Num() < max)
 	{
-		Inventory.Add(item);
+		Inventory.Add(FindLowestUsableSlotKey(Inventory,0), item);
 		return true;
 	}
 	else return false;
 }
 
+int UAC_Inventory::FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom)
+{
+	while (inv.Contains(startingFrom))
+	{
+		startingFrom++;
+	}
+	return startingFrom;
+}
+
 // dropped == true
-bool UAC_Inventory::DropItem(int index)
+bool UAC_Inventory::DropItem(int slotKey)
 {
 	
 	if (Inventory.IsEmpty()) return false;
+	if (Inventory.Find(slotKey) == nullptr) return false;
 	
 	FVector Location(GetOwner()->GetRootComponent()->GetForwardVector() * dropDistance + GetOwner()->GetActorLocation());
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
 	FActorSpawnParameters SpawnInfo;
 	
 	APhysicalItem* newItem = GetWorld()->SpawnActor<APhysicalItem>(Location,Rotation,SpawnInfo);
-	newItem->itemData = Inventory[index];
+	
+	newItem->itemData = *Inventory.Find(slotKey);
+	
 	newItem->OnConstruction(FTransform());
 	
-	Inventory.RemoveAt(index);
+	Inventory.Remove(slotKey);
 	
 	return true;
 }

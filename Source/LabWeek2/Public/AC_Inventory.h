@@ -32,7 +32,7 @@ public:
 	UAC_Inventory();
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
-	TArray<FSillyItem> Inventory;
+	TMap<int, FSillyItem> Inventory;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
 	int max = 5;
@@ -47,7 +47,10 @@ public:
 	bool AttemptToAddItem(FSillyItem item);
 	
 	UFUNCTION(BlueprintCallable)
-	bool DropItem(int index);
+	int FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom);
+	
+	UFUNCTION(BlueprintCallable)
+	bool DropItem(int slotKey);
 
 protected:
 	// Called when the game starts
