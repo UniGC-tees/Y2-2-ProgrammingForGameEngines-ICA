@@ -28,7 +28,7 @@ bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
 	{
 		int lowest = FindLowestUsableSlotKey(Inventory, 0, item.id);
 		
-		if (Inventory.Contains(lowest))		Inventory.Find(lowest)->Stack++;
+		if (Inventory.Contains(lowest))		Inventory.Find(lowest)->Stack += item.Stack;
 		else 								Inventory.Add(lowest, item);
 		
 		OnPickup.Broadcast(lowest);
