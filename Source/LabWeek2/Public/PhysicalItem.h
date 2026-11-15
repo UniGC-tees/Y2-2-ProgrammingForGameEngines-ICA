@@ -30,7 +30,7 @@ public:
 	USceneComponent* DefaultSceneRoot;
 
 	/** Please add a variable description */
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Default")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="ItemData")
 	FSillyItem itemData;
 	
 protected:

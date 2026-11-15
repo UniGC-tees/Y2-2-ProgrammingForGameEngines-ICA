@@ -26,19 +26,32 @@ bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
 {
 	if (Inventory.Num() < max)
 	{
-		int lowest = FindLowestUsableSlotKey(Inventory,0);
+		int lowest = FindLowestUsableSlotKey(Inventory, 0, item.id);
 		
-		Inventory.Add(lowest, item);
+		if (Inventory.Contains(lowest))		Inventory.Find(lowest)->Stack++;
+		else 								Inventory.Add(lowest, item);
+		
 		OnPickup.Broadcast(lowest);
 		return true;
 	}
 	else return false;
 }
 
-int UAC_Inventory::FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom)
+int UAC_Inventory::FindLowestEmptySlotKey(TMap<int, FSillyItem> inv, int startingFrom)
 {
 	while (inv.Contains(startingFrom))
 	{
+		startingFrom++;
+	}
+	return startingFrom;
+}
+
+int UAC_Inventory::FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom, int itemID)
+{
+	while (inv.Contains(startingFrom))
+	{
+		if (inv.Find(startingFrom)->id == itemID and itemID != -1) return startingFrom;
+		
 		startingFrom++;
 	}
 	return startingFrom;

@@ -21,6 +21,8 @@ struct FSillyItem
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	int id = -1;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	int Stack = 1;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	TObjectPtr<UStaticMesh> Mesh;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	TObjectPtr<UTexture> Icon;
@@ -51,7 +53,10 @@ public:
 	bool AttemptToAddItem(FSillyItem item);
 	
 	UFUNCTION(BlueprintCallable)
-	int FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom);
+	int FindLowestEmptySlotKey(TMap<int, FSillyItem> inv, int startingFrom);
+	
+	UFUNCTION(BlueprintCallable)
+	int FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom, int itemID);
 	
 	UFUNCTION(BlueprintCallable)
 	bool DropItem(int slotKey);
