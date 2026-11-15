@@ -26,7 +26,10 @@ bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
 {
 	if (Inventory.Num() < max)
 	{
-		Inventory.Add(FindLowestUsableSlotKey(Inventory,0), item);
+		int lowest = FindLowestUsableSlotKey(Inventory,0);
+		
+		Inventory.Add(lowest, item);
+		OnPickup.Broadcast(lowest);
 		return true;
 	}
 	else return false;

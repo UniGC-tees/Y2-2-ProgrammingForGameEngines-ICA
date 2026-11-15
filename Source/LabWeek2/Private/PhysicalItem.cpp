@@ -53,7 +53,6 @@ void APhysicalItem::Glubular(UPrimitiveComponent* OverlappedComponent, AActor* O
 		
 		if (inv->AttemptToAddItem(itemData))
 		{
-			GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, TEXT("glubular...."));
 			Destroy();
 		}
 	}

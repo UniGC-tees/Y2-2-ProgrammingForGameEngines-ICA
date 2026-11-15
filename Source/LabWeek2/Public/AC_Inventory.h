@@ -7,6 +7,8 @@
 #include "FSillyItem.h"
 #include "AC_Inventory.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPickupSignature, int, slotKey);
+
 /**
  * 
  */
@@ -15,11 +17,13 @@ struct FSillyItem
 {
 	GENERATED_BODY()
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	FString Name = TEXT("NONE");
+	FString Name = TEXT("UNSET NAME");
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	int id = 0;
+	int id = -1;
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	TObjectPtr<UStaticMesh> Mesh;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	TObjectPtr<UTexture> Icon;
 };
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
@@ -51,6 +55,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	bool DropItem(int slotKey);
+	
+	UPROPERTY(BlueprintAssignable, BlueprintCallable)
+	FOnPickupSignature OnPickup;
 
 protected:
 	// Called when the game starts
