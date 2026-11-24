@@ -29,7 +29,16 @@ struct FSillyItem
 	TObjectPtr<UTexture> Icon;
 };
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnGrabbedSignature, FSillyItem, item);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnGrabbedSignature);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlacedSignature, int, slotKey);
+
+UENUM(Blueprintable)
+enum EGrabPlaceMaybe
+{
+	Grabbed,
+	Placed,
+	Failed
+};
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class LABWEEK2_API UAC_Inventory : public UActorComponent
@@ -65,13 +74,25 @@ public:
 	bool DropItem(int slotKey);
 	
 	UFUNCTION(BlueprintCallable)
-	bool ToGrabbed(int slotKey);
+	bool TryGrab(int slotKey);
+	
+	UFUNCTION(BlueprintCallable)
+	bool TryPlace(int slotKey);
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure)
+	bool IsGrabbingItem();
+	
+	UFUNCTION(BlueprintCallable)
+	EGrabPlaceMaybe TryGrabOrPlace(int slotKey);
 	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable)
 	FOnPickupSignature OnPickup;
 	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable)
 	FOnGrabbedSignature OnGrabbed;
+	
+	UPROPERTY(BlueprintAssignable, BlueprintCallable)
+	FOnPlacedSignature OnPlaced;
 
 protected:
 	// Called when the game starts
