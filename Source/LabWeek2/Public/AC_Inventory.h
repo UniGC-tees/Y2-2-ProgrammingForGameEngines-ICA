@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+
 #include "Components/ActorComponent.h"
 #include "FSillyItem.h"
 #include "AC_Inventory.generated.h"
@@ -28,6 +29,8 @@ struct FSillyItem
 	TObjectPtr<UTexture> Icon;
 };
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnGrabbedSignature, FSillyItem, item);
+
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class LABWEEK2_API UAC_Inventory : public UActorComponent
 {
@@ -44,7 +47,7 @@ public:
 	int max = 5;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory", meta=(ClampMin=0, ClampMax=1000))
-	int dropDistance = 500;
+	int dropDistance = 250;
 	
 	UFUNCTION(BlueprintCallable)
 	FSillyItem GetInvState();
@@ -61,8 +64,14 @@ public:
 	UFUNCTION(BlueprintCallable)
 	bool DropItem(int slotKey);
 	
+	UFUNCTION(BlueprintCallable)
+	bool ToGrabbed(int slotKey);
+	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable)
 	FOnPickupSignature OnPickup;
+	
+	UPROPERTY(BlueprintAssignable, BlueprintCallable)
+	FOnGrabbedSignature OnGrabbed;
 
 protected:
 	// Called when the game starts

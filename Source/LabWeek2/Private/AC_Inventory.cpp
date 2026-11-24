@@ -79,6 +79,20 @@ bool UAC_Inventory::DropItem(int slotKey)
 	return true;
 }
 
+bool UAC_Inventory::ToGrabbed(int slotKey)
+{
+	if (Inventory.Find(-1) != nullptr) return false;
+	
+	FSillyItem item = *Inventory.Find(slotKey);
+	
+	Inventory.Add(-1, item);
+	Inventory.Remove(slotKey);
+	
+	OnGrabbed.Broadcast(item);
+	
+	return true;
+}
+
 
 // Called when the game starts
 void UAC_Inventory::BeginPlay()
