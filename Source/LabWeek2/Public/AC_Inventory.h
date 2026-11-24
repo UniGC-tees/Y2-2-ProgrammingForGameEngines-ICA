@@ -53,7 +53,7 @@ public:
 	TMap<int, FSillyItem> Inventory;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
-	int max = 5;
+	int max = 60;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory", meta=(ClampMin=0, ClampMax=1000))
 	int dropDistance = 250;

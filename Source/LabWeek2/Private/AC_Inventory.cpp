@@ -48,13 +48,18 @@ int UAC_Inventory::FindLowestEmptySlotKey(TMap<int, FSillyItem> inv, int startin
 
 int UAC_Inventory::FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom, int itemID)
 {
-	while (inv.Contains(startingFrom))
+	for (int i = startingFrom; i < max; i++) // might need a +1 somewhere cus max is from 1
 	{
-		if (inv.Find(startingFrom)->id == itemID and itemID != -1) return startingFrom;
-		
-		startingFrom++;
+		if (inv.Contains(i))
+		{
+			if (itemID == Inventory.Find(i)->id and itemID != -1)
+			{
+				return i;
+			}
+		}
 	}
-	return startingFrom;
+	
+	return FindLowestEmptySlotKey(inv, startingFrom);
 }
 
 // dropped == true
