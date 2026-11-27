@@ -56,10 +56,7 @@ public:
 	int max = 60;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory", meta=(ClampMin=0, ClampMax=1000))
-	int dropDistance = 250;
-	
-	UFUNCTION(BlueprintCallable)
-	FSillyItem GetInvState();
+	int dropDistance = 150;
 	
 	UFUNCTION(BlueprintCallable)
 	bool AttemptToAddItem(FSillyItem item);
@@ -77,13 +74,25 @@ public:
 	bool TryGrab(int slotKey);
 	
 	UFUNCTION(BlueprintCallable)
+	bool TryGrabOne(int slotKey);
+	
+	UFUNCTION(BlueprintCallable)
 	bool TryPlace(int slotKey);
+	
+	UFUNCTION(BlueprintCallable)
+	bool TryPlaceOne(int slotKey);
 	
 	UFUNCTION(BlueprintCallable, BlueprintPure)
 	bool IsGrabbingItem();
 	
 	UFUNCTION(BlueprintCallable)
 	EGrabPlaceMaybe TryGrabOrPlace(int slotKey);
+	
+	UFUNCTION(BlueprintCallable)
+	EGrabPlaceMaybe TryGrabOrPlaceOne(int slotKey);
+	
+	UFUNCTION(BlueprintCallable)
+	void Bin(int slotKey);
 	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable)
 	FOnPickupSignature OnPickup;

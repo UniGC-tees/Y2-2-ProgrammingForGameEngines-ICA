@@ -17,16 +17,11 @@ UAC_Inventory::UAC_Inventory()
 	// ...
 }
 
-FSillyItem UAC_Inventory::GetInvState()
-{
-	return FSillyItem {TEXT("rock"),67};
-}
-
 bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
 {
 	if (Inventory.Num() < max)
 	{
-		int lowest = FindLowestUsableSlotKey(Inventory, 0, item.id);
+		int lowest = FindLowestUsableSlotKey(Inventory, -1, item.id);
 		
 		if (Inventory.Contains(lowest))		Inventory.Find(lowest)->Stack += item.Stack;
 		else 								Inventory.Add(lowest, item);
@@ -62,7 +57,7 @@ int UAC_Inventory::FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int starti
     	}
 	}
 	
-	return FindLowestEmptySlotKey(inv, startingFrom);
+	return FindLowestEmptySlotKey(inv, 0);
 }
 
 // dropped == true
@@ -102,19 +97,84 @@ bool UAC_Inventory::TryGrab(int slotKey)
 	return true;
 }
 
+bool UAC_Inventory::TryGrabOne(int slotKey)
+{
+	if (Inventory.Find(slotKey) == nullptr) return false;
+	
+	if (Inventory.Find(-1) == nullptr) // hand is empty, slot is holding smtg
+	{
+		auto temp = *Inventory.Find(slotKey);
+		temp.Stack = 1;
+		
+		Inventory.Add(-1, temp);
+		
+		Inventory.Find(slotKey)->Stack--;
+		if (Inventory.Find(slotKey)->Stack <= 0) Inventory.Remove(slotKey);
+		
+		OnGrabbed.Broadcast();
+		return true;
+	}
+	else //hand and slot r holding smtg
+	{
+		if (Inventory.Find(slotKey)->id == -1) return false;
+		
+		if (Inventory.Find(slotKey)->id != Inventory.Find(-1)->id) return false;
+		else //they r the same
+		{
+			Inventory.Find(-1)->Stack++;
+			Inventory.Find(slotKey)->Stack--;
+			if (Inventory.Find(slotKey)->Stack <= 0) Inventory.Remove(slotKey);
+			
+			OnGrabbed.Broadcast();
+			return true;
+		}
+	}
+}
+
 bool UAC_Inventory::TryPlace(int slotKey)
 {
 	if (Inventory.Find(-1) == nullptr) return false;
-	if (Inventory.Find(slotKey) != nullptr) return false;
+	FSillyItem grabItemCopy = *Inventory.Find(-1);
 	
-	FSillyItem item = *Inventory.Find(-1);
+	if (Inventory.Find(slotKey) != nullptr)
+	{
+		FSillyItem slotItemCopy = *Inventory.Find(slotKey);
+		if (grabItemCopy.id == slotItemCopy.id and grabItemCopy.id != -1)
+		{
+			Inventory.Find(slotKey)->Stack += grabItemCopy.Stack;
+			Inventory.Remove(-1);
+			
+			OnPlaced.Broadcast(slotKey);
+			
+			return true;
+		}
+		else return false;
+	}
 	
-	Inventory.Add(slotKey, item);
+	Inventory.Add(slotKey, grabItemCopy);
 	Inventory.Remove(-1);	
 	
 	OnPlaced.Broadcast(slotKey);
 	
 	return true;
+}
+
+bool UAC_Inventory::TryPlaceOne(int slotKey)
+{
+	// if this lit ever runs we r placing 1 into a blank slot #lazy #woke #hi
+	if (Inventory.Find(-1) == nullptr) return false;
+	
+	auto temp = *Inventory.Find(-1);
+	temp.Stack = 1;
+	
+	Inventory.Add(slotKey, temp);
+	Inventory.Find(-1)->Stack--;
+	
+	if (Inventory.Find(-1)->Stack <= 0) Inventory.Remove(-1);
+	
+	OnPlaced.Broadcast(slotKey);
+	
+	return true;	
 }
 
 bool UAC_Inventory::IsGrabbingItem()
@@ -135,6 +195,33 @@ EGrabPlaceMaybe UAC_Inventory::TryGrabOrPlace(int slotKey)
 		if (TryGrab(slotKey)) return Grabbed;
 		else return Failed;
 	}
+}
+
+EGrabPlaceMaybe UAC_Inventory::TryGrabOrPlaceOne(int slotKey)
+{
+	if (IsGrabbingItem())
+	{
+		if (Inventory.Find(slotKey) != nullptr)
+		{
+			if (TryGrabOne(slotKey)) return Grabbed;
+		}
+		else
+		{
+			if (TryPlaceOne(slotKey)) return Placed;
+			else return Failed;
+		}
+	}
+	else
+	{
+		if (TryGrabOne(slotKey)) return Grabbed;
+		else return Failed;
+	}
+	return Failed;
+}
+
+void UAC_Inventory::Bin(int slotKey)
+{
+	Inventory.Remove(slotKey);
 }
 
 
