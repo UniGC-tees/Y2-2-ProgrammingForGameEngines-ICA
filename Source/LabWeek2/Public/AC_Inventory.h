@@ -9,6 +9,7 @@
 #include "AC_Inventory.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPickupSignature, int, slotKey);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRejectedSignature);
 
 /**
  * 
@@ -96,6 +97,9 @@ public:
 	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable)
 	FOnPickupSignature OnPickup;
+	
+	UPROPERTY(BlueprintAssignable, BlueprintCallable)
+	FOnRejectedSignature OnRejected;
 	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable)
 	FOnGrabbedSignature OnGrabbed;

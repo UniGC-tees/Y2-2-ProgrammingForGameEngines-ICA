@@ -29,7 +29,33 @@ bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
 		OnPickup.Broadcast(lowest);
 		return true;
 	}
-	else return false;
+	else // could be an item that can stack into a slot, check inv for any item matching ids
+	{
+		if (item.id != -1)
+		{
+			//check
+			
+			int lowest = FindLowestUsableSlotKey(Inventory, -1, item.id);
+			
+			if (Inventory.Contains(lowest))
+			{
+				Inventory.Find(lowest)->Stack += item.Stack;
+				
+				OnPickup.Broadcast(lowest);
+				return true;
+			}
+			else
+			{
+				OnRejected.Broadcast();
+				return false;
+			}
+		}
+		else
+		{
+			OnRejected.Broadcast();
+			return false;
+		}
+	}
 }
 
 int UAC_Inventory::FindLowestEmptySlotKey(TMap<int, FSillyItem> inv, int startingFrom)
