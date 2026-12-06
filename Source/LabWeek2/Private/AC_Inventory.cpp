@@ -203,18 +203,42 @@ bool UAC_Inventory::TryPlaceOne(int slotKey)
 	return true;	
 }
 
+bool UAC_Inventory::TrySwap(int slotKey)
+{
+	if (Inventory.Find(-1) == nullptr) return false;
+	if (Inventory.Find(slotKey) == nullptr) return false;
+	
+	FSillyItem temp = *Inventory.Find(-1);
+	
+	Inventory.Add(-1, *Inventory.Find(slotKey));
+	Inventory.Add(slotKey, temp);
+	
+	OnPlaced.Broadcast(slotKey);
+	OnGrabbed.Broadcast();
+	
+	return true;
+}
+
 bool UAC_Inventory::IsGrabbingItem()
 {
 	if (Inventory.Find(-1) == nullptr)	return false;
 	else									return true;
 }
 
-EGrabPlaceMaybe UAC_Inventory::TryGrabOrPlace(int slotKey)
+EGrabPlaceMaybe UAC_Inventory::TrySomething(int slotKey)
 {
 	if (IsGrabbingItem())
 	{
-		if (TryPlace(slotKey)) return Placed;
-		else return Failed;
+		if ((Inventory.Find(slotKey) != nullptr and Inventory.Find(slotKey)->id != Inventory.Find(-1)->id) or Inventory.Find(-1)->id == -1)
+		{
+			if (TrySwap(slotKey)) return Swapped;
+			else return Failed;
+		}
+		else
+		{
+			if (TryPlace(slotKey)) return Placed;
+			else return Failed;	
+		}
 	}
 	else
 	{

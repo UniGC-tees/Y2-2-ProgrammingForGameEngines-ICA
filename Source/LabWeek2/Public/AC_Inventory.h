@@ -38,6 +38,7 @@ enum EGrabPlaceMaybe
 {
 	Grabbed,
 	Placed,
+	Swapped,
 	Failed
 };
 
@@ -62,10 +63,10 @@ public:
 	UFUNCTION(BlueprintCallable)
 	bool AttemptToAddItem(FSillyItem item);
 	
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION(BlueprintCallable, BlueprintPure)
 	int FindLowestEmptySlotKey(TMap<int, FSillyItem> inv, int startingFrom);
 	
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION(BlueprintCallable, BlueprintPure)
 	int FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom, int itemID);
 	
 	UFUNCTION(BlueprintCallable)
@@ -83,11 +84,14 @@ public:
 	UFUNCTION(BlueprintCallable)
 	bool TryPlaceOne(int slotKey);
 	
+	UFUNCTION(BlueprintCallable)
+	bool TrySwap(int slotKey);
+	
 	UFUNCTION(BlueprintCallable, BlueprintPure)
 	bool IsGrabbingItem();
 	
 	UFUNCTION(BlueprintCallable)
-	EGrabPlaceMaybe TryGrabOrPlace(int slotKey);
+	EGrabPlaceMaybe TrySomething(int slotKey);
 	
 	UFUNCTION(BlueprintCallable)
 	EGrabPlaceMaybe TryGrabOrPlaceOne(int slotKey);
