@@ -71,7 +71,7 @@ int UAC_Inventory::FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int starti
 {
 	if (itemID != -1)
 	{
-		for (int i = startingFrom; i < max; i++) // might need a +1 somewhere cus max is from 1
+		for (int i = startingFrom; i < max; i++)
     	{
     		if (inv.Contains(i))
     		{
@@ -223,6 +223,38 @@ bool UAC_Inventory::IsGrabbingItem()
 {
 	if (Inventory.Find(-1) == nullptr)	return false;
 	else									return true;
+}
+
+void UAC_Inventory::Sort()
+{
+	if (Inventory.IsEmpty()) return;
+	
+	TArray<int> EmptySlots;
+	
+	TMap<int/* id */, int/* slot */> earliestItemPositions;
+	
+	for (int currentSlotKey = 0; currentSlotKey < max; currentSlotKey++)
+	{
+		FSillyItem* currentSlot = Inventory.Find(currentSlotKey);
+		
+		if (currentSlot == nullptr)
+		{
+			EmptySlots.Add(currentSlotKey);
+			continue;
+		}
+		
+		if (currentSlot->id != -1)
+		{
+			if (earliestItemPositions.Find(currentSlot->id));
+				
+				
+				
+				// make func for moving something to a stack so this gets easier
+				// 
+		}
+	}
+
+	
 }
 
 EGrabPlaceMaybe UAC_Inventory::TrySomething(int slotKey)
