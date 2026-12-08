@@ -7,6 +7,11 @@
 #include "PhysicalItem.h"
 #include "GameFramework/PlayerInput.h"
 
+#define slotIsUsed Inventory.Find(slotKey) != nullptr
+#define slotIsEmpty Inventory.Find(slotKey) == nullptr
+#define slotAndGrabIdDoNotMatch Inventory.Find(slotKey)->id != Inventory.Find(-1)->id
+#define grabIsUnstackable Inventory.Find(-1)->id == -1
+
 // Sets default values for this component's properties
 UAC_Inventory::UAC_Inventory()
 {
@@ -225,13 +230,13 @@ bool UAC_Inventory::IsGrabbingItem()
 	else									return true;
 }
 
-void UAC_Inventory::Sort()
+/*void UAC_Inventory::Sort()
 {
 	if (Inventory.IsEmpty()) return;
 	
 	TArray<int> EmptySlots;
 	
-	TMap<int/* id */, int/* slot */> earliestItemPositions;
+	TMap<int/* id #1#, int/* slot #1#> earliestItemPositions;
 	
 	for (int currentSlotKey = 0; currentSlotKey < max; currentSlotKey++)
 	{
@@ -255,13 +260,13 @@ void UAC_Inventory::Sort()
 	}
 
 	
-}
+}*/
 
 EGrabPlaceMaybe UAC_Inventory::TrySomething(int slotKey)
-{
+{	
 	if (IsGrabbingItem())
 	{
-		if ((Inventory.Find(slotKey) != nullptr and Inventory.Find(slotKey)->id != Inventory.Find(-1)->id) or Inventory.Find(-1)->id == -1)
+		if ((slotIsUsed and slotAndGrabIdDoNotMatch) or (slotIsUsed and grabIsUnstackable))
 		{
 			if (TrySwap(slotKey)) return Swapped;
 			else return Failed;
