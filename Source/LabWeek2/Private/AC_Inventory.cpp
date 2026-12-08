@@ -264,6 +264,13 @@ void UAC_Inventory::Scramble()
 {
 	// go thru all slots and add all full slots to array
 	
+	/*TArray<FSillyItem> tempUsedSlotToItemArray;
+
+	for (int i = 0; i < max; ++i)
+	{
+		if (Inventory.Find(i) != nullptr) tempUsedSlotToItemArray.Add(*Inventory.Find(i));
+	}*/
+	
 	// clear inv
 	
 	// make array of slotkeys from 0 to max
