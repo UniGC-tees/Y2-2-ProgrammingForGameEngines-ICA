@@ -230,9 +230,9 @@ bool UAC_Inventory::IsGrabbingItem()
 	else									return true;
 }
 
-/*void UAC_Inventory::Sort()
+void UAC_Inventory::Sort()
 {
-	if (Inventory.IsEmpty()) return;
+	/*if (Inventory.IsEmpty()) return;
 	
 	TArray<int> EmptySlots;
 	
@@ -257,10 +257,19 @@ bool UAC_Inventory::IsGrabbingItem()
 				// make func for moving something to a stack so this gets easier
 				// 
 		}
-	}
+	}*/
+}
 
+void UAC_Inventory::Scramble()
+{
+	// go thru all slots and add all full slots to array
 	
-}*/
+	// clear inv
+	
+	// make array of slotkeys from 0 to max
+	
+	// go thru first array and add them to the inv and remove each one while also removing that as a possible slot to get from the second one
+}
 
 EGrabPlaceMaybe UAC_Inventory::TrySomething(int slotKey)
 {	

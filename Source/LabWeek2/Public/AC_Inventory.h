@@ -90,8 +90,11 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintPure)
 	bool IsGrabbingItem();
 	
-	/*UFUNCTION(BlueprintCallable)
-	void Sort();*/
+	UFUNCTION(BlueprintCallable)
+	void Sort();
+	
+	UFUNCTION(Blueprintable)
+	void Scramble();
 	
 	UFUNCTION(BlueprintCallable)
 	EGrabPlaceMaybe TrySomething(int slotKey);
