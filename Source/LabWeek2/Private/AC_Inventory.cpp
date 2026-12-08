@@ -9,6 +9,10 @@
 
 #define slotIsUsed Inventory.Find(slotKey) != nullptr
 #define slotIsEmpty Inventory.Find(slotKey) == nullptr
+
+#define grabbedIsUsed Inventory.Find(-1) != nullptr
+#define grabbedIsEmpty Inventory.Find(-1) == nullptr
+
 #define slotAndGrabIdDoNotMatch Inventory.Find(slotKey)->id != Inventory.Find(-1)->id
 #define grabIsUnstackable Inventory.Find(-1)->id == -1
 
@@ -87,7 +91,6 @@ int UAC_Inventory::FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int starti
     		}
     	}
 	}
-	
 	return FindLowestEmptySlotKey(inv, 0);
 }
 
@@ -260,22 +263,62 @@ void UAC_Inventory::Sort()
 	}*/
 }
 
+void UAC_Inventory::SortDifferent()
+{
+	for (int i = 0; i < max; ++i)
+	{
+		if (Inventory.Find(i) != nullptr)
+		{
+			auto itemCopy = *Inventory.Find(i);
+			
+			Inventory.Remove(i);
+			
+			Inventory.Add(-1, itemCopy);
+			TryPlace(FindLowestUsableSlotKey(Inventory,0,itemCopy.id));
+		}
+	}
+	UpdateWidgetAll();
+}
+
 void UAC_Inventory::Scramble()
 {
 	// go thru all slots and add all full slots to array
-	
-	/*TArray<FSillyItem> tempUsedSlotToItemArray;
+	TArray<FSillyItem> tempUsedSlotToItemArray;
 
 	for (int i = 0; i < max; ++i)
 	{
 		if (Inventory.Find(i) != nullptr) tempUsedSlotToItemArray.Add(*Inventory.Find(i));
-	}*/
+	}
 	
 	// clear inv
+	EmptyInvNotGrabbed();
 	
 	// make array of slotkeys from 0 to max
 	
+	TArray<int> tempEmptySlots;
+	
+	for (int i = 0; i < max; ++i)
+	{
+		tempEmptySlots.Add(i);
+	}
+	
 	// go thru first array and add them to the inv and remove each one while also removing that as a possible slot to get from the second one
+	for (auto dawg : tempUsedSlotToItemArray)
+	{
+		int rand = FMath::RandRange(0, tempEmptySlots.Num() - 1);
+		Inventory.Add(tempEmptySlots[rand], dawg);
+		tempEmptySlots.RemoveAt(rand);
+	}
+	
+	UpdateWidgetAll();
+}
+
+void UAC_Inventory::UpdateWidgetAll()
+{
+	for (int i = -1; i < max; ++i)
+	{
+		UpdateSlot.Broadcast(i);
+	}
 }
 
 EGrabPlaceMaybe UAC_Inventory::TrySomething(int slotKey)
@@ -325,6 +368,20 @@ EGrabPlaceMaybe UAC_Inventory::TryGrabOrPlaceOne(int slotKey)
 void UAC_Inventory::Bin(int slotKey)
 {
 	Inventory.Remove(slotKey);
+}
+
+void UAC_Inventory::EmptyInvNotGrabbed()
+{
+	if (grabbedIsUsed)
+	{
+		auto grabbedCopy = *Inventory.Find(-1);
+		Inventory.Empty();
+		Inventory.Add(-1, grabbedCopy);
+	}
+	else
+	{
+		Inventory.Empty();
+	}
 }
 
 

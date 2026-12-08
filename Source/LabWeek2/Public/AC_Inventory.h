@@ -9,6 +9,7 @@
 #include "AC_Inventory.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPickupSignature, int, slotKey);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateSlotSignature, int, slotKey);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRejectedSignature);
 
 /**
@@ -93,8 +94,14 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void Sort();
 	
-	UFUNCTION(Blueprintable)
+	UFUNCTION(BlueprintCallable)
+	void SortDifferent();
+	
+	UFUNCTION(BlueprintCallable)
 	void Scramble();
+	
+	UFUNCTION(BlueprintCallable)
+	void UpdateWidgetAll();
 	
 	UFUNCTION(BlueprintCallable)
 	EGrabPlaceMaybe TrySomething(int slotKey);
@@ -104,6 +111,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void Bin(int slotKey);
+	
+	UFUNCTION(BlueprintCallable)
+	void EmptyInvNotGrabbed();
 	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable)
 	FOnPickupSignature OnPickup;
@@ -116,6 +126,9 @@ public:
 	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable)
 	FOnPlacedSignature OnPlaced;
+	
+	UPROPERTY(BlueprintAssignable, BlueprintCallable)
+	FUpdateSlotSignature UpdateSlot;
 
 protected:
 	// Called when the game starts
