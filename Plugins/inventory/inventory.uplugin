@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.67",
+	"FriendlyName": "inventory",
+	"Description": "super freaking awesome inventory",
+	"Category": "Inventory",
+	"CreatedBy": "UniGC",
+	"CreatedByURL": "https://unigc.co.uk",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": true,
+	"IsExperimentalVersion": false,
+	"Installed": false
+}
