@@ -1,10 +1,10 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "AC_Inventory.h"
+#include "Inventory.h"
 
 #include "InputTriggers.h"
-#include "PhysicalItem.h"
+#include "WorldItem.h"
 #include "GameFramework/PlayerInput.h"
 
 #define slotIsUsed Inventory.Find(slotKey) != nullptr
@@ -17,7 +17,7 @@
 #define grabIsUnstackable Inventory.Find(-1)->id == -1
 
 // Sets default values for this component's properties
-UAC_Inventory::UAC_Inventory()
+UInventory::UInventory()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
@@ -26,7 +26,7 @@ UAC_Inventory::UAC_Inventory()
 	// ...
 }
 
-bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
+bool UInventory::AttemptToAddItem(FDataItem item)
 {
 	if (Inventory.Num() < max)
 	{
@@ -67,7 +67,7 @@ bool UAC_Inventory::AttemptToAddItem(FSillyItem item)
 	}
 }
 
-int UAC_Inventory::FindLowestEmptySlotKey(TMap<int, FSillyItem> inv, int startingFrom)
+int UInventory::FindLowestEmptySlotKey(TMap<int, FDataItem> inv, int startingFrom)
 {
 	while (inv.Contains(startingFrom))
 	{
@@ -76,7 +76,7 @@ int UAC_Inventory::FindLowestEmptySlotKey(TMap<int, FSillyItem> inv, int startin
 	return startingFrom;
 }
 
-int UAC_Inventory::FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom, int itemID)
+int UInventory::FindLowestUsableSlotKey(TMap<int, FDataItem> inv, int startingFrom, int itemID)
 {
 	if (itemID != -1)
 	{
@@ -95,7 +95,7 @@ int UAC_Inventory::FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int starti
 }
 
 // dropped == true
-bool UAC_Inventory::DropItem(int slotKey)
+bool UInventory::DropItem(int slotKey)
 {
 	
 	if (Inventory.IsEmpty()) return false;
@@ -105,7 +105,7 @@ bool UAC_Inventory::DropItem(int slotKey)
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
 	FActorSpawnParameters SpawnInfo;
 	
-	APhysicalItem* newItem = GetWorld()->SpawnActor<APhysicalItem>(Location,Rotation,SpawnInfo);
+	AWorldItem* newItem = GetWorld()->SpawnActor<AWorldItem>(Location,Rotation,SpawnInfo);
 	
 	newItem->itemData = *Inventory.Find(slotKey);
 	
@@ -116,12 +116,12 @@ bool UAC_Inventory::DropItem(int slotKey)
 	return true;
 }
 
-bool UAC_Inventory::TryGrab(int slotKey)
+bool UInventory::TryGrab(int slotKey)
 {
 	if (Inventory.Find(-1) != nullptr) return false;
 	if (Inventory.Find(slotKey) == nullptr) return false;
 	
-	FSillyItem item = *Inventory.Find(slotKey);
+	FDataItem item = *Inventory.Find(slotKey);
 	
 	Inventory.Add(-1, item);
 	Inventory.Remove(slotKey);
@@ -131,7 +131,7 @@ bool UAC_Inventory::TryGrab(int slotKey)
 	return true;
 }
 
-bool UAC_Inventory::TryGrabOne(int slotKey)
+bool UInventory::TryGrabOne(int slotKey)
 {
 	if (Inventory.Find(slotKey) == nullptr) return false;
 	
@@ -165,14 +165,14 @@ bool UAC_Inventory::TryGrabOne(int slotKey)
 	}
 }
 
-bool UAC_Inventory::TryPlace(int slotKey)
+bool UInventory::TryPlace(int slotKey)
 {
 	if (Inventory.Find(-1) == nullptr) return false;
-	FSillyItem grabItemCopy = *Inventory.Find(-1);
+	FDataItem grabItemCopy = *Inventory.Find(-1);
 	
 	if (Inventory.Find(slotKey) != nullptr)
 	{
-		FSillyItem slotItemCopy = *Inventory.Find(slotKey);
+		FDataItem slotItemCopy = *Inventory.Find(slotKey);
 		if (grabItemCopy.id == slotItemCopy.id and grabItemCopy.id != -1)
 		{
 			Inventory.Find(slotKey)->Stack += grabItemCopy.Stack;
@@ -193,7 +193,7 @@ bool UAC_Inventory::TryPlace(int slotKey)
 	return true;
 }
 
-bool UAC_Inventory::TryPlaceOne(int slotKey)
+bool UInventory::TryPlaceOne(int slotKey)
 {
 	// if this lit ever runs we r placing 1 into a blank slot #lazy #woke #hi
 	if (Inventory.Find(-1) == nullptr) return false;
@@ -211,12 +211,12 @@ bool UAC_Inventory::TryPlaceOne(int slotKey)
 	return true;	
 }
 
-bool UAC_Inventory::TrySwap(int slotKey)
+bool UInventory::TrySwap(int slotKey)
 {
 	if (Inventory.Find(-1) == nullptr) return false;
 	if (Inventory.Find(slotKey) == nullptr) return false;
 	
-	FSillyItem temp = *Inventory.Find(-1);
+	FDataItem temp = *Inventory.Find(-1);
 	
 	Inventory.Add(-1, *Inventory.Find(slotKey));
 	Inventory.Add(slotKey, temp);
@@ -227,13 +227,13 @@ bool UAC_Inventory::TrySwap(int slotKey)
 	return true;
 }
 
-bool UAC_Inventory::IsGrabbingItem()
+bool UInventory::IsGrabbingItem()
 {
 	if (Inventory.Find(-1) == nullptr)	return false;
 	else									return true;
 }
 
-void UAC_Inventory::Sort()
+void UInventory::Sort()
 {
 	/*if (Inventory.IsEmpty()) return;
 	
@@ -243,7 +243,7 @@ void UAC_Inventory::Sort()
 	
 	for (int currentSlotKey = 0; currentSlotKey < max; currentSlotKey++)
 	{
-		FSillyItem* currentSlot = Inventory.Find(currentSlotKey);
+		FDataItem* currentSlot = Inventory.Find(currentSlotKey);
 		
 		if (currentSlot == nullptr)
 		{
@@ -263,7 +263,7 @@ void UAC_Inventory::Sort()
 	}*/
 }
 
-void UAC_Inventory::SortDifferent()
+void UInventory::SortDifferent()
 {
 	for (int i = 0; i < max; ++i)
 	{
@@ -280,10 +280,10 @@ void UAC_Inventory::SortDifferent()
 	UpdateWidgetAll();
 }
 
-void UAC_Inventory::Scramble()
+void UInventory::Scramble()
 {
 	// go thru all slots and add all full slots to array
-	TArray<FSillyItem> tempUsedSlotToItemArray;
+	TArray<FDataItem> tempUsedSlotToItemArray;
 
 	for (int i = 0; i < max; ++i)
 	{
@@ -313,7 +313,7 @@ void UAC_Inventory::Scramble()
 	UpdateWidgetAll();
 }
 
-void UAC_Inventory::UpdateWidgetAll()
+void UInventory::UpdateWidgetAll()
 {
 	for (int i = -1; i < max; ++i)
 	{
@@ -321,7 +321,7 @@ void UAC_Inventory::UpdateWidgetAll()
 	}
 }
 
-EGrabPlaceMaybe UAC_Inventory::TrySomething(int slotKey)
+ESlotAction UInventory::TrySomething(int slotKey)
 {	
 	if (IsGrabbingItem())
 	{
@@ -343,7 +343,7 @@ EGrabPlaceMaybe UAC_Inventory::TrySomething(int slotKey)
 	}
 }
 
-EGrabPlaceMaybe UAC_Inventory::TryGrabOrPlaceOne(int slotKey)
+ESlotAction UInventory::TryGrabOrPlaceOne(int slotKey)
 {
 	if (IsGrabbingItem())
 	{
@@ -365,12 +365,12 @@ EGrabPlaceMaybe UAC_Inventory::TryGrabOrPlaceOne(int slotKey)
 	return Failed;
 }
 
-void UAC_Inventory::Bin(int slotKey)
+void UInventory::Bin(int slotKey)
 {
 	Inventory.Remove(slotKey);
 }
 
-void UAC_Inventory::EmptyInvNotGrabbed()
+void UInventory::EmptyInvNotGrabbed()
 {
 	if (grabbedIsUsed)
 	{
@@ -386,7 +386,7 @@ void UAC_Inventory::EmptyInvNotGrabbed()
 
 
 // Called when the game starts
-void UAC_Inventory::BeginPlay()
+void UInventory::BeginPlay()
 {
 	Super::BeginPlay();
 
@@ -396,7 +396,7 @@ void UAC_Inventory::BeginPlay()
 
 
 // Called every frame
-void UAC_Inventory::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UInventory::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 

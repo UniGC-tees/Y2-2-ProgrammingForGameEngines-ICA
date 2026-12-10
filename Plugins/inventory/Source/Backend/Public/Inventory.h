@@ -5,8 +5,7 @@
 #include "CoreMinimal.h"
 
 #include "Components/ActorComponent.h"
-#include "FSillyItem.h"
-#include "AC_Inventory.generated.h"
+#include "Inventory.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPickupSignature, int, slotKey);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateSlotSignature, int, slotKey);
@@ -16,7 +15,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRejectedSignature);
  * 
  */
 USTRUCT(Blueprintable)
-struct FSillyItem
+struct FDataItem
 {
 	GENERATED_BODY()
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
@@ -35,7 +34,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnGrabbedSignature);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlacedSignature, int, slotKey);
 
 UENUM(Blueprintable)
-enum EGrabPlaceMaybe
+enum ESlotAction
 {
 	Grabbed,
 	Placed,
@@ -44,16 +43,16 @@ enum EGrabPlaceMaybe
 };
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
-class LABWEEK2_API UAC_Inventory : public UActorComponent
+class BACKEND_API UInventory : public UActorComponent
 {
 	GENERATED_BODY()
 
 public:	
 	// Sets default values for this component's properties
-	UAC_Inventory();
+	UInventory();
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
-	TMap<int, FSillyItem> Inventory;
+	TMap<int, FDataItem> Inventory;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
 	int max = 60;
@@ -62,13 +61,13 @@ public:
 	int dropDistance = 150;
 	
 	UFUNCTION(BlueprintCallable)
-	bool AttemptToAddItem(FSillyItem item);
+	bool AttemptToAddItem(FDataItem item);
 	
 	UFUNCTION(BlueprintCallable, BlueprintPure)
-	int FindLowestEmptySlotKey(TMap<int, FSillyItem> inv, int startingFrom);
+	int FindLowestEmptySlotKey(TMap<int, FDataItem> inv, int startingFrom);
 	
 	UFUNCTION(BlueprintCallable, BlueprintPure)
-	int FindLowestUsableSlotKey(TMap<int, FSillyItem> inv, int startingFrom, int itemID);
+	int FindLowestUsableSlotKey(TMap<int, FDataItem> inv, int startingFrom, int itemID);
 	
 	UFUNCTION(BlueprintCallable)
 	bool DropItem(int slotKey);
@@ -104,10 +103,10 @@ public:
 	void UpdateWidgetAll();
 	
 	UFUNCTION(BlueprintCallable)
-	EGrabPlaceMaybe TrySomething(int slotKey);
+	ESlotAction TrySomething(int slotKey);
 	
 	UFUNCTION(BlueprintCallable)
-	EGrabPlaceMaybe TryGrabOrPlaceOne(int slotKey);
+	ESlotAction TryGrabOrPlaceOne(int slotKey);
 	
 	UFUNCTION(BlueprintCallable)
 	void Bin(int slotKey);

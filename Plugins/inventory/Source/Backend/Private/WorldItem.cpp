@@ -1,10 +1,10 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "PhysicalItem.h"
+#include "WorldItem.h"
 
 // Sets default values
-APhysicalItem::APhysicalItem()
+AWorldItem::AWorldItem()
 {
 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
@@ -21,10 +21,10 @@ APhysicalItem::APhysicalItem()
 	
 	collider->SetupAttachment(mesh);
 	
-	collider->OnComponentBeginOverlap.AddDynamic(this, &APhysicalItem::Glubular);
+	collider->OnComponentBeginOverlap.AddDynamic(this, &AWorldItem::Glubular);
 }
 
-void APhysicalItem::OnConstruction(const FTransform& Transform)
+void AWorldItem::OnConstruction(const FTransform& Transform)
 {
 	Super::OnConstruction(Transform);
 	
@@ -32,22 +32,22 @@ void APhysicalItem::OnConstruction(const FTransform& Transform)
 }
 
 // Called when the game starts or when spawned
-void APhysicalItem::BeginPlay()
+void AWorldItem::BeginPlay()
 {
 	Super::BeginPlay();
 	
 }
 
-void APhysicalItem::Glubular(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+void AWorldItem::Glubular(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	if (OtherActor == nullptr) return;
-	if (!OtherActor->FindComponentByClass<UAC_Inventory>()) return;
-	if (OtherActor->FindComponentByClass<UAC_Inventory>()->IsA(UAC_Inventory::StaticClass()))
+	if (!OtherActor->FindComponentByClass<UInventory>()) return;
+	if (OtherActor->FindComponentByClass<UInventory>()->IsA(UInventory::StaticClass()))
 	{
 
-		if (OtherActor->FindComponentByClass<UAC_Inventory>() == nullptr) return;
-		UAC_Inventory* inv = OtherActor->FindComponentByClass<UAC_Inventory>();
+		if (OtherActor->FindComponentByClass<UInventory>() == nullptr) return;
+		UInventory* inv = OtherActor->FindComponentByClass<UInventory>();
 		
 		// put in inv
 		
@@ -60,7 +60,7 @@ void APhysicalItem::Glubular(UPrimitiveComponent* OverlappedComponent, AActor* O
 
 
 // Called every frame
-void APhysicalItem::Tick(float DeltaTime)
+void AWorldItem::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 

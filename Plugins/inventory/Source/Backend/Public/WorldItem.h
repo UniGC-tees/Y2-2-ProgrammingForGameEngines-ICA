@@ -3,14 +3,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "AC_Inventory.h"
+#include "Inventory.h"
 #include "Components/SphereComponent.h"
 #include "GameFramework/Actor.h"
-#include "PhysicalItem.generated.h"
+#include "WorldItem.generated.h"
 
 // Fill out your copyright notice in the Description page of Project Settings.
 UCLASS(Blueprintable, BlueprintType)
-class APhysicalItem : public AActor
+class AWorldItem : public AActor
 {
 	GENERATED_BODY()
 public:
@@ -31,7 +31,7 @@ public:
 
 	/** Please add a variable description */
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="ItemData")
-	FSillyItem itemData;
+	FDataItem itemData;
 	
 protected:
 	// Called when the game starts
@@ -44,6 +44,6 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	
-	APhysicalItem();
+	AWorldItem();
 	virtual void OnConstruction(const FTransform& Transform) override;
 };
