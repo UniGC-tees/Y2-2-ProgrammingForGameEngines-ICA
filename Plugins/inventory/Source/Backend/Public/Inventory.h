@@ -15,7 +15,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnRejectedSignature);
  * 
  */
 USTRUCT(Blueprintable)
-struct FDataItem
+struct BACKEND_API FDataItem
 {
 	GENERATED_BODY()
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)

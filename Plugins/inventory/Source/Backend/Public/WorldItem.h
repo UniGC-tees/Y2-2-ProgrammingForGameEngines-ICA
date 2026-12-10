@@ -10,7 +10,7 @@
 
 // Fill out your copyright notice in the Description page of Project Settings.
 UCLASS(Blueprintable, BlueprintType)
-class AWorldItem : public AActor
+class BACKEND_API AWorldItem : public AActor
 {
 	GENERATED_BODY()
 public:
