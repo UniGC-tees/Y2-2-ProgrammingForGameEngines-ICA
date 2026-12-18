@@ -57,7 +57,7 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
 	int max = 60;
 	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory", meta=(ClampMin=0, ClampMax=1000))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory", meta=(UIMin=0, UIMax=1000))
 	int dropDistance = 150;
 	
 	UFUNCTION(BlueprintCallable)

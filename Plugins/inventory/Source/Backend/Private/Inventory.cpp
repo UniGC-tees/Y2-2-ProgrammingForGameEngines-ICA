@@ -102,16 +102,18 @@ bool UInventory::DropItem(int slotKey)
 	if (Inventory.Find(slotKey) == nullptr) return false;
 	
 	FVector Location(GetOwner()->GetRootComponent()->GetForwardVector() * dropDistance + GetOwner()->GetActorLocation());
-	FRotator Rotation(0.0f, 0.0f, 0.0f);
 	FActorSpawnParameters SpawnInfo;
 	
-	AWorldItem* newItem = GetWorld()->SpawnActor<AWorldItem>(Location,Rotation,SpawnInfo);
+	FTransform dawg;
+	dawg.SetLocation(Location);
+	
+	AWorldItem* newItem = GetWorld()->SpawnActorDeferred<AWorldItem>(AWorldItem::StaticClass(),dawg);
 	
 	newItem->itemData = *Inventory.Find(slotKey);
 	
-	newItem->OnConstruction(FTransform());
-	
 	Inventory.Remove(slotKey);
+	
+	newItem->FinishSpawning(dawg);
 	
 	return true;
 }
