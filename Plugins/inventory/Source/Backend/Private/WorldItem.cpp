@@ -43,19 +43,11 @@ void AWorldItem::Glubular(UPrimitiveComponent* OverlappedComponent, AActor* Othe
 {
 	if (OtherActor == nullptr) return;
 	if (!OtherActor->FindComponentByClass<UInventory>()) return;
-	if (OtherActor->FindComponentByClass<UInventory>()->IsA(UInventory::StaticClass()))
-	{
 
-		if (OtherActor->FindComponentByClass<UInventory>() == nullptr) return;
-		UInventory* inv = OtherActor->FindComponentByClass<UInventory>();
-		
-		// put in inv
-		
-		if (inv->AttemptToAddItem(itemData))
-		{
-			Destroy();
-		}
-	}
+	UInventory* inv = OtherActor->FindComponentByClass<UInventory>();
+	
+	// put in inv
+	if (inv->AttemptToAddItem(itemData)) Destroy();
 }
 
 
