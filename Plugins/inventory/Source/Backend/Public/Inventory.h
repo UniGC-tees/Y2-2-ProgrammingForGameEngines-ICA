@@ -51,6 +51,8 @@ public:
 	// Sets default values for this component's properties
 	UInventory();
 	
+	void StackOrAddIntoItemDataArray(TArray<FDataItem>* itemDataArray, FDataItem* item);
+	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Inventory")
 	TMap<int, FDataItem> Inventory;
 	
@@ -91,7 +93,7 @@ public:
 	bool IsGrabbingItem();
 	
 	UFUNCTION(BlueprintCallable)
-	void Sort();
+	void SillySort();
 	
 	UFUNCTION(BlueprintCallable)
 	void SortDifferent();

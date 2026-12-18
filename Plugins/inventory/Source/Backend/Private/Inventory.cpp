@@ -2,10 +2,7 @@
 
 
 #include "Inventory.h"
-
-#include "InputTriggers.h"
 #include "WorldItem.h"
-#include "GameFramework/PlayerInput.h"
 
 #define slotIsUsed Inventory.Find(slotKey) != nullptr
 #define slotIsEmpty Inventory.Find(slotKey) == nullptr
@@ -235,34 +232,49 @@ bool UInventory::IsGrabbingItem()
 	else									return true;
 }
 
-void UInventory::Sort()
+void UInventory::SillySort()
 {
-	/*if (Inventory.IsEmpty()) return;
+	if (Inventory.IsEmpty()) return;
 	
-	TArray<int> EmptySlots;
+	TArray<FDataItem> stackables;
+	TArray<FDataItem> nonStackables;
 	
-	TMap<int/* id #1#, int/* slot #1#> earliestItemPositions;
-	
+	// iterate thru inv and keep track of all of the stuff we have seen
 	for (int currentSlotKey = 0; currentSlotKey < max; currentSlotKey++)
 	{
 		FDataItem* currentSlot = Inventory.Find(currentSlotKey);
 		
-		if (currentSlot == nullptr)
-		{
-			EmptySlots.Add(currentSlotKey);
-			continue;
+		if (currentSlot->id != -1)
+		{ // stackable item slot
+			StackOrAddIntoItemDataArray(&stackables, currentSlot);
 		}
 		
-		if (currentSlot->id != -1)
-		{
-			if (earliestItemPositions.Find(currentSlot->id));
-				
-				
-				
-				// make func for moving something to a stack so this gets easier
-				// 
+		if (currentSlot->id == -1)
+		{ // non stackable item slot
+			StackOrAddIntoItemDataArray(&nonStackables, currentSlot);
 		}
-	}*/
+	} // gone thru everything
+	
+	Inventory.Reset();
+	
+	// fill inv with the stuff
+	for (int i = 0; i < stackables.Num(); i++)
+	{
+		Inventory.Add(Inventory.Num(), stackables[i]);
+	}
+	
+	for (int i = 0; i < nonStackables.Num(); i++)
+	{
+		auto nonStackableSingle = nonStackables[i];
+		nonStackableSingle.Stack = 1;
+		
+		while (nonStackables[i].Stack > 0)
+		{
+			Inventory.Add(Inventory.Num(), nonStackableSingle);
+			nonStackables[i].Stack--;
+		}
+	}
+	// done????? maybe?????
 }
 
 void UInventory::SortDifferent()
@@ -383,6 +395,23 @@ void UInventory::EmptyInvNotGrabbed()
 	else
 	{
 		Inventory.Empty();
+	}
+}
+
+void UInventory::StackOrAddIntoItemDataArray(TArray<FDataItem>* itemDataArray, FDataItem* item)
+{
+	if (item == nullptr) return;
+	
+	for (int i = 0; i < itemDataArray->Num()-1; i++)
+	{
+		// try find and add
+		if ((*itemDataArray)[i].id == item->id)
+		{
+			(*itemDataArray)[i].Stack += item->Stack;
+			continue;
+		} // could not be found and added
+				
+		itemDataArray->Add((*item)); // add in new stack section
 	}
 }
 
