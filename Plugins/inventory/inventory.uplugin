@@ -22,7 +22,13 @@
       "LoadingPhase": "Default",
       "AdditionalDependencies": [
         "Engine"
-      ]
+      ],
+      "Plugins": [
+        {
+          "Name": "EnhancedInput",
+          "Enabled": true
+        }
+        ]
     }
   ]
 }

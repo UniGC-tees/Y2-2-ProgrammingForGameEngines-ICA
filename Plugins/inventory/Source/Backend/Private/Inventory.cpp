@@ -98,7 +98,6 @@ bool UInventory::DropItem(int slotKey)
 	if (Inventory.Find(slotKey) == nullptr) return false;
 	
 	FVector Location(GetOwner()->GetRootComponent()->GetForwardVector() * dropDistance + GetOwner()->GetActorLocation());
-	FActorSpawnParameters SpawnInfo;
 	
 	FTransform dawg;
 	dawg.SetLocation(Location);
